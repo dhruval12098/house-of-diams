@@ -1,15 +1,34 @@
 @import "tailwindcss";
 
+/* Font Imports */
+@font-face {
+  font-family: "Forfelast-Royalten";
+  src: url("/fonts/Forfelast-Royalten-DEMO-VERSION-BF65d0c22e0fa49.otf")
+    format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Modamode";
+  src: url("/fonts/Modamode.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --font-title: "Forfelast-Royalten", serif;
+  --font-body: "Modamode", sans-serif;
+  --font-metrics: "Manrope", sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-title: var(--font-title);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +41,16 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
